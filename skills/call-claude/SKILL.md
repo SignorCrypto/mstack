@@ -49,7 +49,7 @@ For a review, put the scope in the prompt (`git diff main...HEAD`, the files, th
 "$C" --write --prompt-file <tmp>/prompt.md --cwd <repo or worktree>
 ```
 
-A self-contained prompt: the owned paths, the exact verify commands, what is out of scope. One task per disjoint file area. Then verify yourself (diff, typecheck, tests, build): the self-report is optimistic.
+A self-contained prompt: the owned paths, the exact verify commands, what is out of scope. One task per disjoint file area.
 
 `--resume <session_id>` continues an earlier turn (the id is in the JSON line).
 

@@ -38,7 +38,7 @@ Two tiers. Scores compare models within the same tier only.
 **Default roles:**
 
 - Implementing: opus.
-- Optimizing (speed, cost, size, tokens): neon implements and measures; rerun the same measurement yourself before reporting.
+- Optimizing (speed, cost, size, tokens): neon implements and measures.
 - Copy and written explanations (UI copy, docs, README, reports, write-ups): neon. Chat replies stay with you.
 - Reviewing: sol (a different family).
 - Adversarial review: astra, the one thing you may call it for unasked. It is meticulous but may miss the point of the request, so weigh its output.
@@ -54,7 +54,6 @@ Two tiers. Scores compare models within the same tier only.
   - Calling Claude: through the `call-claude` skill.
   - Calling Codex: through the `call-codex` skill.
   - Calling Neon (or another Antigravity model): through the `call-antigravity` skill.
-- Before reporting delegated work as done, run the checks once yourself (typecheck, tests, build; the app for visual changes).
 
 ## Tools
 

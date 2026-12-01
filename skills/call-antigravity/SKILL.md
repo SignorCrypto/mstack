@@ -47,7 +47,7 @@ For a review, put the scope in the prompt (`git diff main...HEAD`, the files, th
 "$A" --write --prompt-file <scratchpad>/prompt.md --cwd <repo or worktree>
 ```
 
-A self-contained prompt: the owned paths, the exact verify commands, and for optimizations the metrics to measure before and after, the same way. One task per disjoint file area. Then verify yourself (diff, typecheck, tests, build; rerun the measurements): the self-report is optimistic.
+A self-contained prompt: the owned paths, the exact verify commands, and for optimizations the metrics to measure before and after, the same way. One task per disjoint file area.
 
 `--resume <conversation_id>` continues an earlier turn (the id is in the JSON line).
 

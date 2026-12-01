@@ -44,7 +44,7 @@ Every call: run it as a background shell run when the host supports it (Bash `ru
 "$C" --prompt-file <scratchpad>/prompt.md --cwd <repo>
 ```
 
-**Implementation, migrations, tests**: only when the user explicitly asks Codex to write code: same command plus `--write` (refused with `astra`). One task per disjoint file area (list the owned paths explicitly; parallel tasks in one worktree only if their file sets do not overlap), a self-contained prompt with the exact verify commands and a JSON summary format. Then verify the result yourself (diff, typecheck, tests, build): Codex's self-report is optimistic.
+**Implementation, migrations, tests**: only when the user explicitly asks Codex to write code: same command plus `--write` (refused with `astra`). One task per disjoint file area (list the owned paths explicitly; parallel tasks in one worktree only if their file sets do not overlap), a self-contained prompt with the exact verify commands and a JSON summary format.
 
 `--resume <thread_id>` continues an earlier task (the id is in the JSON line), still with a `--prompt-file`.
 
