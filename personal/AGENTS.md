@@ -22,7 +22,7 @@ Two tiers. Scores compare models within the same tier only.
 
 | model  | family | cost | intelligence | taste |
 |--------|--------|------|--------------|-------|
-| astra  | Codex  | 5    | 8            | 7     |
+| astra  | Codex  | 5    | 8            | 8     |
 | fable  | Claude | 2    | 9            | 9     |
 
 **Everyday** (default):
@@ -37,7 +37,7 @@ Two tiers. Scores compare models within the same tier only.
 
 **Default roles:**
 
-- Implementing: opus.
+- Implementing: astra.
 - Optimizing (speed, cost, size, tokens): neon implements and measures.
 - Copy and written explanations (UI copy, docs, README, reports, write-ups): neon. Chat replies stay with you.
 - Reviewing: sol (a different family).
