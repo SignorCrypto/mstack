@@ -6,7 +6,7 @@ argument-hint: "[N] [with <model>, ...] <what to judge>"
 
 # Council
 
-Members: **opus, sol, astra** by default (astra is the user's explicit choice for this skill). The user can name others. Members are read-only: they never edit files.
+Members: **opus, neon, astra** by default (astra is the user's explicit choice for this skill). The user can name others. Members are read-only: they never edit files.
 
 Two modes:
 - `council`: one round of opinions. Nothing is applied without the user's call.
