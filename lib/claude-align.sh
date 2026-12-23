@@ -7,6 +7,8 @@
 #                                   by editing .claude.json (it also holds each account's state).
 #                                   Servers with env/headers may hold secrets: on a terminal you pick
 #                                   which to copy; otherwise they are skipped unless INCLUDE_SECRETS=1.
+#                                   The local decision-model server older installers registered is
+#                                   never copied; a decision-model registered any other way is.
 
 align_settings() {
   local src="$1" dst="$2" f
@@ -20,21 +22,35 @@ align_mcp() {
   local src="$1" src_cfg dst dst_cfg; shift
   command -v claude >/dev/null || { warn "claude CLI not found; skipping MCP alignment"; return 0; }
   command -v node >/dev/null || { warn "node not found; skipping MCP alignment"; return 0; }
+  # Claude Code refuses add-json over stdin inside its own sessions: stop before removing anything.
+  if [[ -n "${CLAUDECODE:-}" ]] && ((!DRY)); then
+    warn "--align-mcp cannot run inside a Claude Code session; run it from a normal terminal"; return 0
+  fi
   src_cfg="$(claude_cfg "$src")"
   [[ -f "$src_cfg" ]] || return 0
 
-  local names=() flags=() name has_sec
+  local names=() flags=() name has_sec obsolete=0
   while IFS=$'\t' read -r name has_sec; do
     [[ -n "$name" ]] || continue
+    if [[ "$has_sec" == obsolete ]]; then
+      obsolete=1
+      warn "not copying MCP '$name' from $(pretty_dir "$src"): it is the local server older mstack versions registered (see the README to replace it)"
+      continue
+    fi
     names+=("$name"); flags+=("$has_sec")
   done < <(node -e '
     const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
     for (const [k, v] of Object.entries(d.mcpServers || {})) {
+      const args = (v && Array.isArray(v.args)) ? v.args : [];
+      if (k === "decision-model" && args.some(a => String(a).endsWith("/mcp/decision-model/src/server.mjs"))) {
+        console.log(k + "\tobsolete");
+        continue;
+      }
       const sec = (v && v.env && Object.keys(v.env).length) || (v && v.headers && Object.keys(v.headers).length);
       console.log(k + "\t" + (sec ? "1" : "0"));
     }
   ' "$src_cfg" 2>/dev/null || true)
-  if ((${#names[@]} == 0)); then echo "no user-scope MCP servers in $(pretty_dir "$src")"; return 0; fi
+  if ((${#names[@]} == 0)); then ((obsolete)) || echo "no user-scope MCP servers in $(pretty_dir "$src")"; return 0; fi
 
   local chosen=() i ans tok bad
   if [[ -z "${CI:-}" ]] && ( : </dev/tty ) 2>/dev/null; then
