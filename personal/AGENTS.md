@@ -39,7 +39,7 @@ Two tiers. Scores compare models within the same tier only.
 **Default roles:**
 
 - Implementing: Opus/Astra.
-- Optimizing (speed, cost, size, tokens): neon implements and measures.
+- Optimizing (speed, cost, size, tokens): Opus implements and measures.
 - Copy and written explanations (UI copy, docs, README, reports, write-ups): neon. Chat replies stay with you.
 - Reviewing: sol (a different family).
 - Adversarial review: astra, the one thing you may call it for unasked. It is meticulous but may miss the point of the request, so weigh its output.
