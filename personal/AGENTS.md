@@ -60,7 +60,8 @@ Two tiers. Scores compare models within the same tier only.
 
 - Raster images (photo, illustration, texture, sprite): generate them with Codex's image tool (from Codex itself, its built-in `image_gen`; from any other CLI, the `call-codex` image wrapper). Layouts, SVG, icons and diagrams stay with you.
 - If the `decision-model` MCP is available, use it when labels save you reading a large set of free-text items (roughly 50+ distinct logs, errors, emails, tickets, comments, review findings, or records). Write the items to a file in `/tmp`, pass it to `Evaluate` as `items_file`, then read the shortlist and check uncertain cases. Skip it for code search hits, aggregated output, anything code can determine, or your own decisions (diagnosis, fix, design, next step).
-- Other machines: if `~/.agents/fleet/machines.md` exists, read it before choosing where to run work (builds, tests, long or heavy jobs); it lists my machines, how to reach them and what each is for.
+- Checks (tests, typecheck, lint): if `fleet` is installed, always run them with `fleet run <command>` from the project root, even a single file or when the project's docs show the bare command. Add `--local` only if the check needs this machine (platform, browser, secrets). Builds stay local.
+- Machines: `fleet status` lists them and how to reach them; `fleet help` is the guide. Share code by commit and push, never scp or rsync. Remote work that must outlive the session runs in `tmux`; say how to reattach.
 - Waiting on external state: one blocking call that exits on completion, never loops that poll output text. Vercel builds: `vercel-wait-deploy`.
 
 ## Review loops
